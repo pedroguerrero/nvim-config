@@ -865,6 +865,8 @@ do
     'dockerfmt',
     'js-debug-adapter',
     'shfmt',
+    'ruff',
+    'sql-formatter',
   })
 
   require('mason-tool-installer').setup { ensure_installed = ensure_installed }
@@ -888,7 +890,8 @@ do
       -- You can specify filetypes to autoformat on save here:
       local enabled_filetypes = {
         lua = true,
-        -- python = true,
+        python = true,
+        sql = true,
         typescript = true,
         javascript = true,
         typescriptreact = true,
@@ -932,6 +935,8 @@ do
       zsh = { 'shfmt' },
       bash = { 'shfmt' },
       html = { 'prettierd', 'prettier', stop_after_first = true },
+      python = { 'ruff_organize_imports', 'ruff_format' },
+      sql = { 'sql_formatter' },
     },
     formatters = {
       shfmt = {
