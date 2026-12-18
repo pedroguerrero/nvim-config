@@ -84,6 +84,15 @@ I hope you enjoy your Neovim journey,
 P.S. You can delete this when you're done too. It's your config now! :)
 --]]
 
+local startup_t0 = vim.uv.hrtime()
+vim.api.nvim_create_autocmd('VimEnter', {
+  once = true,
+  callback = function()
+    vim.schedule(function() vim.g.startup_ms = (vim.uv.hrtime() - startup_t0) / 1e6 end)
+  end,
+})
+vim.api.nvim_create_user_command('StartupTime', function() vim.notify(('Arranque: %.0f ms'):format(vim.g.startup_ms or 0)) end, {})
+
 -- ============================================================
 -- SECTION 1: OPTIONS
 -- Core Neovim settings, leaders, options
